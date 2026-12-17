@@ -1,0 +1,12 @@
+@model Basvuru
+@{ ViewData["Title"] = "Başvuruyu Düzenle"; }
+<h1 class="h3 mb-3">Başvuruyu Düzenle</h1>
+<form asp-action="Edit" method="post" class="card card-body shadow-sm">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+        <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

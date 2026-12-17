@@ -1,0 +1,32 @@
+@model IEnumerable<Basvuru>
+@if (!Model.Any())
+{
+    <p class="text-muted mb-0">Kayıt bulunamadı.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Şirket</th><th>Pozisyon</th><th>Platform</th><th>Tarih</th><th>Durum</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@b.Sirket</td>
+                    <td>@b.Pozisyon</td>
+                    <td>@b.Platform</td>
+                    <td>@b.BasvuruTarihi.ToString("dd.MM.yyyy")</td>
+                    <td><span class="badge @b.Durum.RozetSinifi()">@b.Durum.GorunenAd()</span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Basvurular" asp-action="Details" asp-route-id="@b.Id">Detay</a>
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Basvurular" asp-action="Edit" asp-route-id="@b.Id">Düzenle</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-controller="Basvurular" asp-action="Delete" asp-route-id="@b.Id">Sil</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

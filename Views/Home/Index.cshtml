@@ -1,0 +1,73 @@
+@model PanoViewModel
+@{
+    ViewData["Title"] = "Pano";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Pano</h1>
+    <a class="btn btn-outline-primary btn-sm" asp-controller="Basvurular" asp-action="DisaAktar">CSV olarak indir</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <div class="text-muted small">Toplam başvuru</div>
+            <div class="display-6">@Model.Toplam</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <div class="text-muted small">Son 7 gün</div>
+            <div class="display-6">@Model.SonYediGun</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <div class="text-muted small">Mülakat + teklif</div>
+            <div class="display-6">@(Model.DurumSayilari[BasvuruDurumu.Mulakat] + Model.DurumSayilari[BasvuruDurumu.Teklif])</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card shadow-sm"><div class="card-body">
+            <div class="text-muted small">Olumlu dönüş oranı</div>
+            <div class="display-6">%@Model.OlumluOran</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 mb-3">Durumlara göre</h2>
+            @foreach (var (durum, sayi) in Model.DurumSayilari)
+            {
+                var yuzde = Model.Toplam == 0 ? 0 : 100 * sayi / Model.Toplam;
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between small">
+                        <a asp-controller="Basvurular" asp-action="Index" asp-route-durum="@durum">@durum.GorunenAd()</a>
+                        <span>@sayi</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-valuenow="@yuzde" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar @durum.RozetSinifi()" style="width:@yuzde%"></div>
+                    </div>
+                </div>
+            }
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 mb-3">Platformlara göre</h2>
+            <ul class="list-group list-group-flush">
+                @foreach (var (platform, sayi) in Model.PlatformSayilari)
+                {
+                    <li class="list-group-item d-flex justify-content-between px-0">@platform <span class="badge text-bg-primary rounded-pill">@sayi</span></li>
+                }
+            </ul>
+        </div></div>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-3"><div class="card-body">
+    <h2 class="h6 mb-3">Son başvurular</h2>
+    <partial name="_BasvuruTablosu" model="Model.SonBasvurular" />
+</div></div>

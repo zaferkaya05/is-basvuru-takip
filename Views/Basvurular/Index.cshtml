@@ -1,0 +1,59 @@
+@model BasvuruListeViewModel
+@{
+    ViewData["Title"] = "Başvurular";
+    var durumlar = Enum.GetValues<BasvuruDurumu>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Başvurular <small class="text-muted fs-6">(@Model.ToplamKayit kayıt)</small></h1>
+    <a class="btn btn-primary" asp-action="Create">+ Yeni Başvuru</a>
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small" for="arama">Ara</label>
+            <input id="arama" name="arama" value="@Model.Arama" class="form-control" placeholder="Şirket, pozisyon veya şehir" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small" for="durum">Durum</label>
+            <select id="durum" name="durum" class="form-select">
+                <option value="">Tümü</option>
+                @foreach (var d in durumlar)
+                {
+                    <option value="@d" selected="@(Model.Durum == d)">@d.GorunenAd()</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small" for="siralama">Sırala</label>
+            <select id="siralama" name="siralama" class="form-select">
+                <option value="tarih_desc" selected="@(Model.Siralama == "tarih_desc")">En yeni</option>
+                <option value="tarih_asc" selected="@(Model.Siralama == "tarih_asc")">En eski</option>
+                <option value="sirket" selected="@(Model.Siralama == "sirket")">Şirket (A-Z)</option>
+                <option value="pozisyon" selected="@(Model.Siralama == "pozisyon")">Pozisyon (A-Z)</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Filtrele</button>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm"><div class="card-body">
+    <partial name="_BasvuruTablosu" model="Model.Basvurular" />
+</div></div>
+
+@if (Model.ToplamSayfa > 1)
+{
+    <nav class="mt-3" aria-label="Sayfalar">
+        <ul class="pagination justify-content-center">
+            @for (var i = 1; i <= Model.ToplamSayfa; i++)
+            {
+                <li class="page-item @(i == Model.Sayfa ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-sayfa="@i" asp-route-arama="@Model.Arama" asp-route-durum="@Model.Durum" asp-route-siralama="@Model.Siralama">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

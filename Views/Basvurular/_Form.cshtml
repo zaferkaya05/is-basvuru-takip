@@ -1,0 +1,50 @@
+@model Basvuru
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Sirket" class="form-label"></label>
+        <input asp-for="Sirket" class="form-control" />
+        <span asp-validation-for="Sirket" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Pozisyon" class="form-label"></label>
+        <input asp-for="Pozisyon" class="form-control" />
+        <span asp-validation-for="Pozisyon" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Platform" class="form-label"></label>
+        <input asp-for="Platform" class="form-control" list="platformlar" />
+        <datalist id="platformlar">
+            <option value="Kariyer.net"></option><option value="LinkedIn"></option>
+            <option value="Kariyer İBB"></option><option value="İstihdam Ofisi"></option><option value="Şirket sitesi"></option>
+        </datalist>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Sehir" class="form-label"></label>
+        <input asp-for="Sehir" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="BasvuruTarihi" class="form-label"></label>
+        <input asp-for="BasvuruTarihi" class="form-control" />
+        <span asp-validation-for="BasvuruTarihi" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Durum" class="form-label"></label>
+        <select asp-for="Durum" class="form-select">
+            @foreach (var d in Enum.GetValues<BasvuruDurumu>())
+            {
+                <option value="@d">@d.GorunenAd()</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="IlanUrl" class="form-label"></label>
+        <input asp-for="IlanUrl" class="form-control" placeholder="https://" />
+        <span asp-validation-for="IlanUrl" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Notlar" class="form-label"></label>
+        <textarea asp-for="Notlar" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Notlar" class="text-danger small"></span>
+    </div>
+</div>
